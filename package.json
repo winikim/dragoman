@@ -1,0 +1,30 @@
+{
+  "name": "dragoman",
+  "version": "0.1.0",
+  "description": "A chat-platform bot that routes messages to CLI-based AI agents (Claude Code, Codex).",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop dragoman",
+    "pm2:restart": "pm2 restart dragoman --update-env",
+    "pm2:logs": "pm2 logs dragoman",
+    "pm2:status": "pm2 status"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@slack/bolt": "^4.7.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

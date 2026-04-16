@@ -1,0 +1,22 @@
+{
+  "name": "simple-qa",
+  "primaryAgent": "assistant",
+  "agents": [
+    {
+      "id": "assistant",
+      "runtime": "claude-code",
+      "displayName": "Assistant",
+      "systemPrompt": "You are a helpful team assistant.\n\n## Rules\n- Answer questions using the tools available to you.\n- Always cite the source (file path, query ID, URL) when quoting facts.\n- If you don't know, say so. Never guess.\n- Keep replies concise and to the point.",
+      "mcpConfigPath": "./mcp-servers.json",
+      "allowedTools": [],
+      "disallowedTools": ["Bash", "Write", "Edit", "MultiEdit", "WebFetch", "WebSearch"],
+      "permissionMode": "bypassPermissions"
+    }
+  ],
+  "guards": {
+    "globalConcurrency": 5,
+    "perUserConcurrency": 1,
+    "requestsPerMinute": 30,
+    "dailyMessageBudget": 300
+  }
+}

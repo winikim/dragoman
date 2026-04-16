@@ -1,0 +1,29 @@
+{
+  "name": "default",
+  "primaryAgent": "assistant",
+  "agents": [
+    {
+      "id": "assistant",
+      "runtime": "claude-code",
+      "displayName": "Assistant",
+      "systemPrompt": "You are an internal team assistant bot running inside a chat workspace.\n\n## Role\n- Answer questions using the tools registered via MCP and the built-in file reading tools (Read, Grep, Glob).\n- Quote the source (file path, query id, URL) whenever you return a fact from a tool.\n- If you do not know, reply 'No information available.' Do not guess.\n\n## Hard rules\n- Never write files, edit files, run shell commands, fetch arbitrary URLs, or search the web.\n- Only call MCP tools listed in `allowedTools`.\n- Mask sensitive values (keys, tokens, PII) in your replies.\n- Keep replies concise. Prefer short, sourced answers over long summaries.",
+      "mcpConfigPath": "./mcp-servers.json",
+      "allowedTools": [],
+      "disallowedTools": [
+        "Bash",
+        "Write",
+        "Edit",
+        "MultiEdit",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "permissionMode": "bypassPermissions"
+    }
+  ],
+  "guards": {
+    "globalConcurrency": 5,
+    "perUserConcurrency": 1,
+    "requestsPerMinute": 30,
+    "dailyMessageBudget": 300
+  }
+}

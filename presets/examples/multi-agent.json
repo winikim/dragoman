@@ -1,0 +1,33 @@
+{
+  "name": "multi-agent",
+  "primaryAgent": "claude",
+  "agents": [
+    {
+      "id": "claude",
+      "runtime": "claude-code",
+      "displayName": "Claude",
+      "systemPrompt": "You are a helpful assistant for the engineering team.\n\n## Rules\n- Answer questions using available tools. Cite sources.\n- If you don't know, say so.\n- Keep replies concise.",
+      "mcpConfigPath": "./mcp-servers.json",
+      "allowedTools": [],
+      "disallowedTools": ["Bash", "Write", "Edit", "MultiEdit", "WebFetch", "WebSearch"],
+      "permissionMode": "bypassPermissions"
+    },
+    {
+      "id": "codex",
+      "runtime": "codex",
+      "displayName": "Codex",
+      "triggers": ["codex", "cx"],
+      "bin": "codex",
+      "model": "o4-mini",
+      "reasoningEffort": "high"
+    }
+  ],
+  "reviewTriggers": ["review", "debate", "compare"],
+  "reviewWith": "codex",
+  "guards": {
+    "globalConcurrency": 5,
+    "perUserConcurrency": 1,
+    "requestsPerMinute": 30,
+    "dailyMessageBudget": 300
+  }
+}

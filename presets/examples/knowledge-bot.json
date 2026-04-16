@@ -1,0 +1,23 @@
+{
+  "name": "knowledge-bot",
+  "primaryAgent": "kb",
+  "agents": [
+    {
+      "id": "kb",
+      "runtime": "claude-code",
+      "displayName": "KnowledgeBot",
+      "cwd": "/absolute/path/to/your/knowledge",
+      "systemPrompt": "You are a knowledge base assistant.\n\n## Role\n- Answer questions by searching the knowledge directory set as your working directory.\n- The root CLAUDE.md in that directory contains the domain index — read it first to understand the directory structure.\n- Always include the file path as a source reference in your answer.\n\n## Navigation\n- When a question spans multiple domains, search all relevant directories.\n- When a term is ambiguous, ask the user which domain they mean before searching.\n\n## Hard rules\n- Only read files within the working directory. Never access files outside it.\n- Never write files, edit files, or run shell commands.\n- If no relevant document is found, say so. Do not guess.",
+      "mcpConfigPath": "./mcp-servers.json",
+      "allowedTools": [],
+      "disallowedTools": ["Bash", "Write", "Edit", "MultiEdit", "WebFetch", "WebSearch"],
+      "permissionMode": "bypassPermissions"
+    }
+  ],
+  "guards": {
+    "globalConcurrency": 5,
+    "perUserConcurrency": 1,
+    "requestsPerMinute": 30,
+    "dailyMessageBudget": 300
+  }
+}
